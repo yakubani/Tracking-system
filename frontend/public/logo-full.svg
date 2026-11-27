@@ -1,0 +1,20 @@
+<svg width="204" height="44" viewBox="0 0 204 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrustTrail">
+  <rect x="2" y="2" width="40" height="40" rx="10" fill="#FFFFFF" stroke="#D6DDD5" stroke-width="2" />
+  <rect x="9" y="10" width="26" height="7" rx="3.5" fill="#D8EFE4" />
+  <rect x="9" y="10" width="16" height="7" rx="3.5" fill="#0B7A55" />
+  <rect x="9" y="19.5" width="26" height="7" rx="3.5" fill="#D8EFE4" />
+  <rect x="9" y="19.5" width="16" height="7" rx="3.5" fill="#0B7A55" />
+  <rect x="9" y="29" width="20" height="4" rx="2" fill="#2554A8" />
+  <circle cx="32" cy="31" r="2.5" fill="#2554A8" />
+  <text
+    x="54"
+    y="29.5"
+    fill="#13203A"
+    font-family="'Bricolage Grotesque', system-ui, -apple-system, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >
+    TrustTrail
+  </text>
+</svg>

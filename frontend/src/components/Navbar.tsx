@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 
 import { useRole, type UserRole } from '../hooks/useRole';
+import { Logo } from './Logo';
 import { WalletButton } from './WalletButton';
 
 interface NavItem {
@@ -33,19 +34,6 @@ function isNavItemActive(currentPath: string, targetPath: string): boolean {
   return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
 }
 
-function TrustTrailLogoIcon() {
-  // Small bar icon with 60% green fill per spec 6.4
-  return (
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <rect x="2" y="3" width="20" height="5" rx="2" stroke="var(--ink)" strokeWidth="1.5" />
-      <rect x="2" y="3" width="12" height="5" rx="2" fill="var(--green)" />
-      <rect x="2" y="10.5" width="20" height="5" rx="2" stroke="var(--ink)" strokeWidth="1.5" />
-      <rect x="2" y="10.5" width="14" height="5" rx="2" fill="var(--green)" />
-      <rect x="2" y="18" width="20" height="3.5" rx="1.75" fill="var(--blue)" />
-    </svg>
-  );
-}
-
 export interface NavbarProps {
   /** Overrides role for static styleguide previews */
   previewRole?: UserRole;
@@ -69,8 +57,7 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
     <header className={`tt-navbar ${preview ? 'tt-navbar--preview' : ''}`}>
       <div className="tt-navbar__inner">
         <Link to="/" className="tt-navbar__brand" aria-label="TrustTrail home">
-          <TrustTrailLogoIcon />
-          <span className="tt-navbar__wordmark">TrustTrail</span>
+          <Logo size={28} showWordmark responsiveWordmark />
         </Link>
 
         <div className="tt-navbar__right">

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Alert } from '../components/Alert';
 import { Button } from '../components/Button';
 import { EmptyState, ErrorBanner } from '../components/EmptyState';
+import { Logo } from '../components/Logo';
 import { Navbar } from '../components/Navbar';
 import { StatusBadge } from '../components/StatusBadge';
 import { Toast } from '../components/Toast';
@@ -45,6 +46,23 @@ function ThemeShowcase({ theme }: { theme: 'light' | 'dark' }) {
           <StatusBadge tone="blue">
             {theme === 'light' ? 'Daylight surface' : 'Dark surface'}
           </StatusBadge>
+        </div>
+
+        {/* Brand & Logo */}
+        <div className="card stack-md">
+          <h3 className="type-section-title">Logo &amp; brand mark</h3>
+          <div className="row-wrap" style={{ gap: 'var(--space-5)' }}>
+            <div className="row-wrap">
+              <Logo size={40} showWordmark={false} />
+              <span className="type-small">Icon mark (60% green tranche bars)</span>
+            </div>
+            <div
+              className="type-section-title"
+              style={{ display: 'inline-flex', alignItems: 'center' }}
+            >
+              <Logo size={36} showWordmark />
+            </div>
+          </div>
         </div>
 
         {/* Typography */}
