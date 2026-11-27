@@ -1,0 +1,67 @@
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --ink: #13203a;
+  --muted: #566175;
+  --line: #d6ddd5;
+  --green: #0b7a55;
+  --green-soft: #d8efe4; /* done, verified, withdrawn, primary action */
+  --amber: #9a6200;
+  --amber-soft: #fbebc8; /* pending, under review */
+  --blue: #2554a8;
+  --blue-soft: #e1eaf8; /* documented spending, information */
+  --red: #b3322b;
+  --red-soft: #f8dedb; /* blocked, rejected, reported */
+  --radius: 12px;
+  --radius-sm: 8px;
+
+  --font-heading: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --max-width: 1080px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0f1620;
+    --surface: #172231;
+    --ink: #e8eef6;
+    --muted: #9aa7b8;
+    --line: #2a384a;
+    --green: #3ccb93;
+    --green-soft: #12362b;
+    --amber: #e6b04a;
+    --amber-soft: #3a2e12;
+    --blue: #7fa6f0;
+    --blue-soft: #1a2a47;
+    --red: #f07a72;
+    --red-soft: #3a1b19;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f1620;
+  --surface: #172231;
+  --ink: #e8eef6;
+  --muted: #9aa7b8;
+  --line: #2a384a;
+  --green: #3ccb93;
+  --green-soft: #12362b;
+  --amber: #e6b04a;
+  --amber-soft: #3a2e12;
+  --blue: #7fa6f0;
+  --blue-soft: #1a2a47;
+  --red: #f07a72;
+  --red-soft: #3a1b19;
+  color-scheme: dark;
+}

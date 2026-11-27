@@ -1,0 +1,14 @@
+{
+  "name": "trusttrail",
+  "private": true,
+  "workspaces": [
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend",
+    "lint": "npm run lint --workspace=frontend",
+    "format": "npm run format --workspace=frontend",
+    "format:check": "npm run format:check --workspace=frontend"
+  }
+}
