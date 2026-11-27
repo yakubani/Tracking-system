@@ -6,6 +6,8 @@ import type { ReactNode } from 'react';
 import { http, WagmiProvider } from 'wagmi';
 import { baseSepolia, hardhat, polygonAmoy } from 'wagmi/chains';
 
+import { ToastProvider } from '../components/Toast';
+import { RoleProvider } from '../hooks/useRole';
 import { config } from '../lib/config';
 
 const wagmiConfig = getDefaultConfig({
@@ -37,7 +39,11 @@ export function AppProviders({ children }: AppProvidersProps) {
   return (
     <WagmiProvider config={wagmiConfig}>
       <QueryClientProvider client={queryClient}>
-        <RainbowKitProvider>{children}</RainbowKitProvider>
+        <RainbowKitProvider>
+          <RoleProvider>
+            <ToastProvider>{children}</ToastProvider>
+          </RoleProvider>
+        </RainbowKitProvider>
       </QueryClientProvider>
     </WagmiProvider>
   );
