@@ -17,22 +17,15 @@ export function Logo({ size = 28, showWordmark = true, responsiveWordmark = fals
       }}
     >
       <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <rect
-          x="1"
-          y="1"
-          width="38"
-          height="38"
-          rx="9"
-          fill="var(--surface)"
-          stroke="var(--line)"
-          strokeWidth="2"
+        <circle cx="20" cy="20" r="19" fill="var(--brand-blue)" />
+        <path
+          d="m10.5 26.5 7-7 4.5 4 8-10"
+          stroke="white"
+          strokeWidth="2.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
         />
-        <rect x="7" y="9" width="26" height="7" rx="3.5" fill="var(--green-soft)" />
-        <rect x="7" y="9" width="16" height="7" rx="3.5" fill="var(--green)" />
-        <rect x="7" y="18.5" width="26" height="7" rx="3.5" fill="var(--green-soft)" />
-        <rect x="7" y="18.5" width="16" height="7" rx="3.5" fill="var(--green)" />
-        <rect x="7" y="28" width="20" height="4" rx="2" fill="var(--blue)" />
-        <circle cx="30" cy="30" r="2.5" fill="var(--blue)" />
+        <circle cx="30" cy="13.5" r="2.2" fill="white" />
       </svg>
       {showWordmark ? (
         <span className={responsiveWordmark ? 'tt-navbar__wordmark' : undefined}>TrustTrail</span>

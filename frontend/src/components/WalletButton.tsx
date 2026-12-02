@@ -61,13 +61,17 @@ export function WalletButton({ previewAddress, previewWrongNetwork }: WalletButt
         <button
           type="button"
           className="tt-wallet__trigger tt-wallet__trigger--connect"
+          aria-label="Connect wallet"
           onClick={() => {
             if (!isPreview) {
               openConnectModal?.();
             }
           }}
         >
-          Connect wallet
+          <span className="tt-wallet__connect-full">Connect wallet</span>
+          <span className="tt-wallet__connect-short" aria-hidden="true">
+            Connect
+          </span>
         </button>
       </div>
     );

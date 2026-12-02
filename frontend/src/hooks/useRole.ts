@@ -4,21 +4,12 @@ export type UserRole = 'guest' | 'donor' | 'ngo' | 'admin';
 
 interface RoleContextValue {
   role: UserRole;
+  userId: string | undefined;
+  donorAccountCreated: boolean;
   setRole: (role: UserRole) => void;
+  signIn: (role: 'donor' | 'ngo', userId?: string) => void;
+  signOut: () => void;
   isAuthenticated: boolean;
-}
-
-const STORAGE_KEY = 'trusttrail_role';
-
-function readInitialRole(): UserRole {
-  if (typeof window === 'undefined') {
-    return 'guest';
-  }
-  const stored = window.localStorage.getItem(STORAGE_KEY);
-  if (stored === 'guest' || stored === 'donor' || stored === 'ngo' || stored === 'admin') {
-    return stored;
-  }
-  return 'guest';
 }
 
 const RoleContext = createContext<RoleContextValue | null>(null);
@@ -29,18 +20,35 @@ interface RoleProviderProps {
 }
 
 export function RoleProvider({ children, initialRole }: RoleProviderProps) {
-  const [role, setRoleState] = useState<UserRole>(() => initialRole ?? readInitialRole());
+  const [donorAccountCreated, setDonorAccountCreated] = useState(false);
+  const [session, setSession] = useState<{
+    role: UserRole;
+    userId: string | undefined;
+    isAuthenticated: boolean;
+  }>(() => ({ role: initialRole ?? 'guest', userId: undefined, isAuthenticated: false }));
 
   const setRole = (nextRole: UserRole) => {
-    setRoleState(nextRole);
-    if (typeof window !== 'undefined') {
-      window.localStorage.setItem(STORAGE_KEY, nextRole);
-    }
+    setSession((current) =>
+      current.isAuthenticated
+        ? current
+        : { role: nextRole, userId: undefined, isAuthenticated: false },
+    );
   };
 
   return createElement(
     RoleContext.Provider,
-    { value: { role, setRole, isAuthenticated: role !== 'guest' } },
+    {
+      value: {
+        ...session,
+        donorAccountCreated,
+        setRole,
+        signIn: (role, userId) => {
+          setSession({ role, userId, isAuthenticated: true });
+          if (role === 'donor') setDonorAccountCreated(true);
+        },
+        signOut: () => setSession({ role: 'guest', userId: undefined, isAuthenticated: false }),
+      },
+    },
     children,
   );
 }
@@ -53,7 +61,11 @@ export function useRole(): RoleContextValue {
   if (!ctx) {
     return {
       role: 'guest',
+      userId: undefined,
+      donorAccountCreated: false,
       setRole: () => undefined,
+      signIn: () => undefined,
+      signOut: () => undefined,
       isAuthenticated: false,
     };
   }

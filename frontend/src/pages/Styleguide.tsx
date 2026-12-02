@@ -54,7 +54,7 @@ function ThemeShowcase({ theme }: { theme: 'light' | 'dark' }) {
           <div className="row-wrap" style={{ gap: 'var(--space-5)' }}>
             <div className="row-wrap">
               <Logo size={40} showWordmark={false} />
-              <span className="type-small">Icon mark (60% green tranche bars)</span>
+              <span className="type-small">Blue progress trail mark</span>
             </div>
             <div
               className="type-section-title"
@@ -286,7 +286,7 @@ export function Styleguide() {
         <h2 className="type-section-title">Live shell controls</h2>
         <div className="row-wrap">
           <span className="type-small">Active navbar role:</span>
-          {(['guest', 'donor', 'ngo', 'admin'] as UserRole[]).map((item) => (
+          {(['guest', 'donor', 'ngo'] as UserRole[]).map((item) => (
             <Button
               key={item}
               size="sm"

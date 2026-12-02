@@ -29,7 +29,6 @@ export const SUPPORTED_CHAINS: Record<number, ChainInfo> = {
 const chainId = Number(import.meta.env.VITE_CHAIN_ID || 84532);
 
 export const config = {
-  apiUrl: import.meta.env.VITE_API_URL || 'http://localhost:4000',
   chainId,
   chainName: SUPPORTED_CHAINS[chainId]?.name ?? 'Base Sepolia',
   rpcUrl: import.meta.env.VITE_RPC_URL || 'https://sepolia.base.org',
