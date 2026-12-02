@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 
 import { formatUsdc } from '../lib/format';
+import { NIGERIAN_LGAS_BY_STATE } from '../lib/nigeriaLgas';
 import { SEED_PROJECTS, type ProjectCategory, type ProjectSummary } from '../lib/seedData';
 
 export interface DemoDonation {
@@ -23,6 +24,7 @@ export interface DemoNgo {
   phone: string;
   cac: string;
   state: string;
+  lga: string;
   address: string;
   documents: string[];
   status: 'invited' | 'pending' | 'approved' | 'rejected';
@@ -38,6 +40,7 @@ export interface NewDemoNgo {
   phone: string;
   cac: string;
   state: string;
+  lga: string;
   address: string;
 }
 
@@ -197,6 +200,7 @@ function makeInitialState(): DemoDataState {
         phone: '+234 800 000 1001',
         cac: 'RC 1048822',
         state: 'Taraba',
+        lga: 'Jalingo',
         address: 'Jalingo, Taraba State',
         documents: ['CAC certificate', 'Trustee ID', 'Address proof'],
         status: 'pending' as const,
@@ -209,6 +213,7 @@ function makeInitialState(): DemoDataState {
         phone: '+234 800 000 1002',
         cac: 'RC 1190347',
         state: 'Taraba',
+        lga: 'Wukari',
         address: 'Wukari, Taraba State',
         documents: ['CAC certificate', 'Trustee ID'],
         status: 'pending' as const,
@@ -301,9 +306,12 @@ export function DemoDataProvider({ children }: { children: ReactNode }) {
         !ngo.phone.trim() ||
         !ngo.cac.trim() ||
         !ngo.state.trim() ||
+        !NIGERIAN_LGAS_BY_STATE[ngo.state]?.includes(ngo.lga) ||
         !ngo.address.trim()
       ) {
-        throw new Error('Complete every NGO profile field with a valid email address.');
+        throw new Error(
+          'Complete every NGO profile field, use a valid email, and choose a valid state and local government area.',
+        );
       }
       const email = ngo.email.trim().toLowerCase();
       if (
@@ -569,6 +577,9 @@ export function DemoDataProvider({ children }: { children: ReactNode }) {
         ) {
           throw new Error('Milestone amounts must add up to the funding goal.');
         }
+        if (!NIGERIAN_LGAS_BY_STATE[input.state]?.includes(input.lga)) {
+          throw new Error('Choose a local government area that belongs to the selected state.');
+        }
         const ngo = state.ngos.find((item) => item.id === input.ngoId);
         if (!ngo || ngo.status !== 'approved' || ngo.name !== input.ngoName) {
           throw new Error('Only a verified NGO can create a project.');
@@ -623,9 +634,12 @@ export function DemoDataProvider({ children }: { children: ReactNode }) {
           !application.phone.trim() ||
           !application.cac.trim() ||
           !application.state.trim() ||
+          !NIGERIAN_LGAS_BY_STATE[application.state]?.includes(application.lga) ||
           !application.address.trim()
         ) {
-          throw new Error('Complete every organization field with a valid email address.');
+          throw new Error(
+            'Complete every organization field, use a valid email, and choose a valid state and local government area.',
+          );
         }
         const email = application.email.trim().toLowerCase();
         if (

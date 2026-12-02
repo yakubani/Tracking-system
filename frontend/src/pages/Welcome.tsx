@@ -14,7 +14,7 @@ export function Welcome() {
         <div className="tt-hero__copy stack-md">
           <StatusBadge tone="blue">TrustTrail · transparent community giving</StatusBadge>
           <h1 id="welcome-title" className="type-hero">
-            Welcome to a clearer way to give.
+            Welcome to a <span className="tt-home__accent">clearer way to give.</span>
           </h1>
           <p className="type-body">
             Explore projects from verified Nigerian NGOs, follow their milestones, and review
@@ -80,7 +80,7 @@ export function Welcome() {
             status.
           </p>
         </div>
-        <div className="tt-project-grid">
+        <div className="tt-project-grid tt-home__steps">
           <article className="tt-info-card">
             <span className="tt-info-card__number">01</span>
             <h3 className="type-card-title">NGOs apply and verify</h3>

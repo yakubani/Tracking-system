@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';
+import { LgaSelect } from '../components/LgaSelect';
 import { useDemoData } from '../hooks/useDemoData';
 import { useRole } from '../hooks/useRole';
 import { formatUsdc } from '../lib/format';
+import { NIGERIAN_STATES } from '../lib/nigeriaStates';
 import type { ProjectCategory } from '../lib/seedData';
 import { Badge, Field } from './shared';
 
@@ -32,6 +34,7 @@ export function NgoProjectNew() {
     title: '',
     category: '',
     state: '',
+    lga: '',
     summary: '',
     goal: 0,
     deadline: '',
@@ -48,6 +51,7 @@ export function NgoProjectNew() {
     b.title.trim().length >= 8 &&
     b.category &&
     b.state.trim() &&
+    b.lga.trim() &&
     b.goal >= 100 &&
     b.deadline &&
     new Date(`${b.deadline}T23:59:59`).getTime() > Date.now();
@@ -97,7 +101,24 @@ export function NgoProjectNew() {
             </select>
           </Field>
           <Field label="State">
-            <input value={b.state} onChange={(e) => setB({ ...b, state: e.target.value })} />
+            <select
+              value={b.state}
+              onChange={(e) => setB({ ...b, state: e.target.value, lga: '' })}
+            >
+              <option value="">Choose a state</option>
+              {NIGERIAN_STATES.map((state) => (
+                <option key={state} value={state}>
+                  {state}
+                </option>
+              ))}
+            </select>
+          </Field>
+          <Field label="Local government area (LGA)">
+            <LgaSelect
+              state={b.state}
+              value={b.lga}
+              onChange={(lga) => setB({ ...b, lga })}
+            />
           </Field>
           <Field label="Short summary (160 characters)">
             <textarea
@@ -220,7 +241,7 @@ export function NgoProjectNew() {
         <section className="card stack-md">
           <h2>{b.title}</h2>
           <p className="type-body">
-            {b.category} · {b.state} · goal {formatUsdc(b.goal)} · deadline {b.deadline}
+            {b.category} · {b.lga} LGA, {b.state} · goal {formatUsdc(b.goal)} · deadline {b.deadline}
           </p>
           <ol>
             {rows.map((r) => (
@@ -257,7 +278,7 @@ export function NgoProjectNew() {
                     description: b.summary,
                     category: b.category as ProjectCategory,
                     state: b.state,
-                    lga: b.state,
+                    lga: b.lga,
                     goal: b.goal,
                     deadline: b.deadline,
                     milestones: rows,

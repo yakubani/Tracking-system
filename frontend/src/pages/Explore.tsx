@@ -7,6 +7,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { useDemoData } from '../hooks/useDemoData';
 import { useProjects } from '../hooks/useProject';
 import { formatUsdc } from '../lib/format';
+import { NIGERIAN_STATES } from '../lib/nigeriaStates';
 import { EXPLORE_CATEGORIES, type ProjectCategory } from '../lib/seedData';
 
 const VALID_CATEGORIES = new Set<string>(EXPLORE_CATEGORIES.map((category) => category.value));
@@ -32,10 +33,7 @@ export function Explore() {
       ),
     [sampleProjects],
   );
-  const availableStates = useMemo(
-    () => ['All', ...Array.from(new Set(openSampleProjects.map((project) => project.state))).sort()],
-    [openSampleProjects],
-  );
+  const availableStates = ['All', ...NIGERIAN_STATES];
 
   const { data, isLoading, isError, refetch } = useProjects({
     category,

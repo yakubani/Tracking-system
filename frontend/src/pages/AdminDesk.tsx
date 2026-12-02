@@ -1,9 +1,11 @@
 import { useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 
 import { Button } from '../components/Button';
+import { LgaSelect } from '../components/LgaSelect';
 import { useDemoData, type NewDemoNgo } from '../hooks/useDemoData';
 import { createSampleEvidenceFile, hashEvidenceFiles, SAMPLE_EVIDENCE_HASH } from '../lib/evidence';
 import { formatUsdc } from '../lib/format';
+import { NIGERIAN_STATES } from '../lib/nigeriaStates';
 import { Badge, Field, Kpi, Tabs } from './shared';
 
 type Tab = 'applications' | 'accounts' | 'ngos' | 'evidence' | 'reports' | 'audit';
@@ -15,6 +17,7 @@ const EMPTY_NGO: NewDemoNgo = {
   phone: '',
   cac: '',
   state: '',
+  lga: '',
   address: '',
 };
 const NGO_CHECKS = [
@@ -328,7 +331,7 @@ export function AdminDesk() {
                 {application.contactName} · {application.email} · {application.phone}
               </p>
               <p className="type-body">
-                {application.cac} · {application.address} · {application.state}
+                {application.cac} · {application.lga} LGA, {application.state} · {application.address}
               </p>
               <p className="type-small">
                 Applied {new Date(application.submittedAt).toLocaleString()}
@@ -410,10 +413,26 @@ export function AdminDesk() {
               />
             </Field>
             <Field label="State">
-              <input
+              <select
                 required
                 value={ngoForm.state}
-                onChange={(event) => setNgoForm({ ...ngoForm, state: event.target.value })}
+                onChange={(event) =>
+                  setNgoForm({ ...ngoForm, state: event.target.value, lga: '' })
+                }
+              >
+                <option value="">Choose a state</option>
+                {NIGERIAN_STATES.map((state) => (
+                  <option key={state} value={state}>
+                    {state}
+                  </option>
+                ))}
+              </select>
+            </Field>
+            <Field label="Local government area (LGA)">
+              <LgaSelect
+                state={ngoForm.state}
+                value={ngoForm.lga}
+                onChange={(lga) => setNgoForm({ ...ngoForm, lga })}
               />
             </Field>
             <Field label="Registered address">
@@ -483,7 +502,7 @@ export function AdminDesk() {
                   </Badge>
                 </div>
                 <p className="type-body">
-                  {ngo.cac} · {ngo.state} · {ngo.address}
+                  {ngo.cac} · {ngo.lga} LGA, {ngo.state} · {ngo.address}
                 </p>
                 <p className="type-small">
                   Contact: {ngo.contactName} · {ngo.email} · {ngo.phone}

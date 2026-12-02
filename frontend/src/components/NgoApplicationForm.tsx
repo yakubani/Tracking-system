@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from 'react';
 
+import { NIGERIAN_STATES } from '../lib/nigeriaStates';
 import { Button } from './Button';
+import { LgaSelect } from './LgaSelect';
 import { useDemoData, type NewDemoNgoApplication } from '../hooks/useDemoData';
 
 const EMPTY_APPLICATION: NewDemoNgoApplication = {
@@ -10,6 +12,7 @@ const EMPTY_APPLICATION: NewDemoNgoApplication = {
   phone: '',
   cac: '',
   state: '',
+  lga: '',
   address: '',
   requestsInPersonVisit: false,
 };
@@ -103,11 +106,27 @@ export function NgoApplicationForm() {
       </label>
       <label className="pg-field">
         <span>State where your NGO operates</span>
-        <input
+        <select
           required
-          autoComplete="address-level1"
           value={form.state}
-          onChange={(event) => update('state', event.target.value)}
+          onChange={(event) =>
+            setForm((current) => ({ ...current, state: event.target.value, lga: '' }))
+          }
+        >
+          <option value="">Choose a state</option>
+          {NIGERIAN_STATES.map((state) => (
+            <option key={state} value={state}>
+              {state}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="pg-field">
+        <span>Local government area (LGA)</span>
+        <LgaSelect
+          state={form.state}
+          value={form.lga}
+          onChange={(lga) => update('lga', lga)}
         />
       </label>
       <label className="pg-field">

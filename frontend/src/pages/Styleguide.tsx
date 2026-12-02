@@ -54,13 +54,13 @@ function ThemeShowcase({ theme }: { theme: 'light' | 'dark' }) {
           <div className="row-wrap" style={{ gap: 'var(--space-5)' }}>
             <div className="row-wrap">
               <Logo size={40} showWordmark={false} />
-              <span className="type-small">Blue progress trail mark</span>
+              <span className="type-small">TrustTrail shield mark</span>
             </div>
             <div
               className="type-section-title"
               style={{ display: 'inline-flex', alignItems: 'center' }}
             >
-              <Logo size={36} showWordmark />
+              <Logo size={36} showWordmark inverse={theme === 'dark'} />
             </div>
           </div>
         </div>

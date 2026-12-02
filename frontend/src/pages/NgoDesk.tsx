@@ -149,7 +149,7 @@ export function NgoDesk() {
             {ngo.contactName} · {ngo.email} · {ngo.phone}
           </p>
           <p className="type-body">
-            {ngo.cac} · {ngo.address} · {ngo.state}
+            {ngo.cac} · {ngo.lga} LGA, {ngo.state} · {ngo.address}
           </p>
           <Badge tone={isPending ? 'wait' : ngo.status === 'rejected' ? 'bad' : 'info'}>
             {isPending

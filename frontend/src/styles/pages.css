@@ -17,7 +17,7 @@
 .pg-tab[aria-selected="true"]{color:var(--green);border-color:var(--green)}
 .pg-field{display:grid;gap:4px;margin:12px 0}
 .pg-field label,.pg-field>span{font-size:14px;color:var(--muted)}
-.pg-field input,.pg-field select,.pg-field textarea{padding:11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
+.pg-field input,.pg-field select,.pg-field textarea{width:100%;min-width:0;padding:11px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;min-height:44px}
 .pg-field input[type="file"]{width:100%;min-width:0}
 .pg-error{color:var(--red);font-size:14px}
 .pg-note{border-left:4px solid var(--amber);background:var(--amber-soft);padding:12px 14px;border-radius:0 8px 8px 0;font-size:15px}

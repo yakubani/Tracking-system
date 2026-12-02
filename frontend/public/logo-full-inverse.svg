@@ -1,0 +1,42 @@
+<svg width="204" height="44" viewBox="0 0 204 44" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TrustTrail">
+  <defs>
+    <linearGradient id="trusttrail-mark-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#2563EB" />
+      <stop offset="1" stop-color="#0B7A55" />
+    </linearGradient>
+    <linearGradient id="trusttrail-wordmark" x1="54" y1="22" x2="180" y2="22" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#93C5FD" />
+      <stop offset="1" stop-color="#86EFAC" />
+    </linearGradient>
+  </defs>
+  <g transform="translate(2 2)">
+    <rect width="40" height="40" rx="11" fill="url(#trusttrail-mark-gradient)" />
+    <path
+      d="M20 4.5 31.5 8.8v8.9c0 8.1-5.2 12.8-11.5 16.3C13.7 30.5 8.5 25.8 8.5 17.7V8.8L20 4.5Z"
+      fill="#FFFFFF"
+      fill-opacity="0.11"
+      stroke="#FFFFFF"
+      stroke-opacity="0.88"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="m13.5 19.3 4.2 4.2L27 14"
+      stroke="#FFFFFF"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+  <text
+    x="54"
+    y="29.5"
+    fill="url(#trusttrail-wordmark)"
+    font-family="'Bricolage Grotesque', system-ui, -apple-system, sans-serif"
+    font-size="24"
+    font-weight="700"
+    letter-spacing="-0.5"
+  >
+    TrustTrail
+  </text>
+</svg>

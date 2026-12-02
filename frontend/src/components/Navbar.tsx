@@ -54,8 +54,9 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
   const location = useLocation();
   const navId = useId();
   const accountMenuId = useId();
-  const accountMenuRef = useRef<HTMLDetailsElement>(null);
-  const accountToggleRef = useRef<HTMLElement>(null);
+  const accountToggleRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuToggleRef = useRef<HTMLButtonElement>(null);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const activeRole = previewRole ?? liveRole;
@@ -65,30 +66,46 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
   const links = isAuthenticated
     ? [...ROLE_LINKS[activeRole], { label: 'Sign out', to: signOutTarget }]
     : ROLE_LINKS[activeRole];
+  const closeAccountMenu = () => {
+    setAccountMenuOpen(false);
+    setMobileMenuOpen(false);
+  };
 
   useEffect(() => {
     setMobileMenuOpen(false);
-    if (accountMenuRef.current) accountMenuRef.current.open = false;
+    setAccountMenuOpen(false);
   }, [location.hash, location.pathname, location.search]);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
-      if (accountMenuRef.current?.open) {
-        accountMenuRef.current.open = false;
+      if (accountMenuOpen) {
+        setAccountMenuOpen(false);
         accountToggleRef.current?.focus();
       }
-      if (mobileMenuOpen) setMobileMenuOpen(false);
+      if (mobileMenuOpen) {
+        setMobileMenuOpen(false);
+        mobileMenuToggleRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', closeOnEscape);
     return () => document.removeEventListener('keydown', closeOnEscape);
-  }, [mobileMenuOpen]);
+  }, [accountMenuOpen, mobileMenuOpen]);
 
   return (
     <header className={`tt-navbar ${preview ? 'tt-navbar--preview' : ''}`}>
+      {activeRole === 'guest' && accountMenuOpen && (
+        <button
+          type="button"
+          className="tt-navbar__backdrop"
+          aria-label="Close account menu"
+          tabIndex={-1}
+          onClick={closeAccountMenu}
+        />
+      )}
       <div className="tt-navbar__inner">
         <Link to="/" className="tt-navbar__brand" aria-label="TrustTrail home">
-          <Logo size={28} showWordmark responsiveWordmark />
+          <Logo size={36} showWordmark inverse />
         </Link>
 
         <div className="tt-navbar__right">
@@ -107,6 +124,7 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
                   aria-current={active ? 'page' : undefined}
                   onClick={() => {
                     if (item.label === 'Sign out') signOut();
+                    setAccountMenuOpen(false);
                     setMobileMenuOpen(false);
                   }}
                 >
@@ -115,24 +133,39 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
               );
             })}
             {activeRole === 'guest' && (
-              <details className="tt-navbar__account" ref={accountMenuRef}>
-                <summary
+              <div className="tt-navbar__account">
+                <button
+                  type="button"
                   className="tt-navbar__link tt-navbar__account-toggle"
                   aria-controls={accountMenuId}
+                  aria-expanded={accountMenuOpen}
                   ref={accountToggleRef}
+                  onClick={() => setAccountMenuOpen((open) => !open)}
                 >
                   Account
-                </summary>
-                <div className="tt-navbar__account-menu" id={accountMenuId}>
+                </button>
+                <div
+                  className="tt-navbar__account-menu"
+                  id={accountMenuId}
+                  hidden={!accountMenuOpen}
+                >
                   <section className="tt-navbar__account-group" aria-labelledby={`${accountMenuId}-donors`}>
                     <h2 className="tt-navbar__account-heading" id={`${accountMenuId}-donors`}>
                       Donors
                     </h2>
-                    <Link className="tt-navbar__account-item" to="/account">
+                    <Link
+                      className="tt-navbar__account-item"
+                      to="/account"
+                      onClick={closeAccountMenu}
+                    >
                       Sign in
                     </Link>
                     {!donorAccountCreated && (
-                      <Link className="tt-navbar__account-item" to="/account?mode=register">
+                      <Link
+                        className="tt-navbar__account-item"
+                        to="/account?mode=register"
+                        onClick={closeAccountMenu}
+                      >
                         Create account
                       </Link>
                     )}
@@ -141,10 +174,18 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
                     <h2 className="tt-navbar__account-heading" id={`${accountMenuId}-ngos`}>
                       NGO teams
                     </h2>
-                    <Link className="tt-navbar__account-item" to="/login?account=ngo">
+                    <Link
+                      className="tt-navbar__account-item"
+                      to="/login?account=ngo"
+                      onClick={closeAccountMenu}
+                    >
                       NGO sign in
                     </Link>
-                    <Link className="tt-navbar__account-item" to="/#ngo-partner">
+                    <Link
+                      className="tt-navbar__account-item"
+                      to="/#ngo-partner"
+                      onClick={closeAccountMenu}
+                    >
                       Apply as an NGO
                     </Link>
                   </section>
@@ -152,19 +193,24 @@ export function Navbar({ previewRole, previewPath, previewAddress, preview = fal
                     <h2 className="tt-navbar__account-heading" id={`${accountMenuId}-admin`}>
                       TrustTrail Admin
                     </h2>
-                    <Link className="tt-navbar__account-item" to="/admin-access">
+                    <Link
+                      className="tt-navbar__account-item"
+                      to="/admin-access"
+                      onClick={closeAccountMenu}
+                    >
                       Admin sign-in (not enabled)
                     </Link>
                   </section>
                 </div>
-              </details>
+              </div>
             )}
+            <WalletButton previewAddress={previewAddress} />
           </nav>
 
-          <WalletButton previewAddress={previewAddress} />
           <button
             type="button"
             className="tt-navbar__menu-toggle"
+            ref={mobileMenuToggleRef}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-controls={navId}
             aria-expanded={mobileMenuOpen}
