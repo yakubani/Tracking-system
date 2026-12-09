@@ -156,48 +156,63 @@ export function NgoProjectNew() {
 
       {step === 2 && (
         <section className="card stack-md">
-          <p className="type-body">
-            Donors are only asked to trust one stage at a time. Smaller milestones build confidence.
-          </p>
+          <div className="stack-sm">
+            <h2>Break the work into milestones</h2>
+            <p className="type-body">
+              A milestone is one clear piece of work you can finish and show evidence for. Add a
+              short description and the part of your funding goal needed for it.
+            </p>
+            <p className="pg-note">
+              Example for your {formatUsdc(b.goal)} goal: “Buy and deliver materials” (
+              {formatUsdc(Math.ceil(b.goal / 2))}), then “Complete the work and submit evidence” (
+              {formatUsdc(Math.floor(b.goal / 2))}). Your own milestone amounts must add up to the
+              full goal.
+            </p>
+          </div>
           {rows.map((r, i) => (
-            <div key={i} className="row-wrap" role="group" aria-label={`Milestone ${i + 1}`}>
-              <input
-                aria-label={`Milestone ${i + 1} title`}
-                placeholder="Title"
-                value={r.title}
-                onChange={(e) => patch(i, { title: e.target.value })}
-              />
-              <input
-                aria-label={`Milestone ${i + 1} amount`}
-                type="number"
-                min={1}
-                value={r.amount || ''}
-                onChange={(e) => patch(i, { amount: Number(e.target.value) })}
-              />
-              <Button
-                variant="secondary"
-                onClick={() => move(i, -1)}
-                disabled={i === 0}
-                disabledReason="This is already the first milestone."
-              >
-                Move up
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => move(i, 1)}
-                disabled={i === rows.length - 1}
-                disabledReason="This is already the last milestone."
-              >
-                Move down
-              </Button>
-              <Button
-                variant="secondary"
-                onClick={() => setRows(rows.filter((_, j) => j !== i))}
-                disabled={rows.length <= 2}
-                disabledReason="A project must have at least two milestones."
-              >
-                Remove
-              </Button>
+            <div key={i} className="card stack-sm" role="group" aria-label={`Milestone ${i + 1}`}>
+              <h3>Milestone {i + 1}</h3>
+              <Field label="What work will be completed?">
+                <input
+                  placeholder="For example: Buy and deliver materials"
+                  value={r.title}
+                  onChange={(e) => patch(i, { title: e.target.value })}
+                />
+              </Field>
+              <Field label="Amount for this milestone (USDC)">
+                <input
+                  type="number"
+                  min={1}
+                  value={r.amount || ''}
+                  onChange={(e) => patch(i, { amount: Number(e.target.value) })}
+                />
+              </Field>
+              <div className="row-wrap">
+                <Button
+                  variant="secondary"
+                  onClick={() => move(i, -1)}
+                  disabled={i === 0}
+                  disabledReason="This is already the first milestone."
+                >
+                  Move earlier
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => move(i, 1)}
+                  disabled={i === rows.length - 1}
+                  disabledReason="This is already the last milestone."
+                >
+                  Move later
+                </Button>
+                <Button
+                  variant="secondary"
+                  onClick={() => setRows(rows.filter((_, j) => j !== i))}
+                  disabled={rows.length <= 2}
+                  disabledReason="A project must have at least two milestones."
+                >
+                  Remove milestone
+                </Button>
+              </div>
             </div>
           ))}
           {rows.length < 20 && (
@@ -205,19 +220,19 @@ export function NgoProjectNew() {
               variant="secondary"
               onClick={() => setRows([...rows, { title: '', amount: 0 }])}
             >
-              Add milestone
+              Add another milestone
             </Button>
           )}
           <div role="status">
             {diff === 0 ? (
               <Badge tone="ok">
-                {formatUsdc(total)} of {formatUsdc(b.goal)} goal
+                All of the {formatUsdc(b.goal)} goal is assigned
               </Badge>
             ) : (
               <Badge tone="bad">
                 {diff > 0
-                  ? `${formatUsdc(diff)} left to assign`
-                  : `${formatUsdc(-diff)} over the goal`}
+                  ? `${formatUsdc(diff)} still needs to be assigned`
+                  : `Reduce milestone amounts by ${formatUsdc(-diff)}`}
               </Badge>
             )}
           </div>
@@ -228,7 +243,7 @@ export function NgoProjectNew() {
             <Button
               variant="primary"
               disabled={!milestonesOk}
-              disabledReason="Add valid milestone titles and amounts that match the goal."
+              disabledReason="Describe at least two milestones and assign the full funding goal."
               onClick={() => setStep(3)}
             >
               Next

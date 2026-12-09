@@ -48,4 +48,13 @@ npm run lint --workspace=frontend
 
 NGO applications, donor account status, account provisioning, one-time passwords, verification decisions, projects, and uploaded file names are in-memory demo data and reset on refresh. File contents are not uploaded or stored. Only the MetaMask connector is offered, and wallet connection does not send transactions.
 
+### Sample NGO login
+
+Use `/login?account=ngo` with this preconfigured demo account to explore the NGO dashboard:
+
+- Email: `amina@hopebridge.demo`
+- Password: `TrustTrailDemo2026!`
+
+This is public sample data for local UI testing only, not a real or secure account.
+
 **Security limitation:** This is a frontend-only prototype. Client-side role checks are not real access control, and environment variables prefixed with `VITE_` are included in browser code. No administrator password or login is configured in this demo. Do not use it for real NGO records, passwords, files, or fraud prevention. Production access control and secure file handling require a trusted backend.

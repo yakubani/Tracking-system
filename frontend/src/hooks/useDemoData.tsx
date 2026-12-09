@@ -203,7 +203,8 @@ function makeInitialState(): DemoDataState {
         lga: 'Jalingo',
         address: 'Jalingo, Taraba State',
         documents: ['CAC certificate', 'Trustee ID', 'Address proof'],
-        status: 'pending' as const,
+        status: 'approved' as const,
+        password: 'TrustTrailDemo2026!',
       },
       {
         id: 'n2',

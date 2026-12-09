@@ -79,6 +79,7 @@ const daysFromNowIso = (days: number) =>
 export const SEED_PROJECTS: ProjectSummary[] = [
   {
     id: '1',
+    ngoId: 'n1',
     chainProjectId: 1,
     title: 'Classroom Block, Wukari',
     description:
